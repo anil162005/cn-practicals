@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Computer Network Lab – Notes</title>
+<style>
+:root{--bg:#ecebe7;--side:#f7f6f3;--paper:#fffefa;--text:#222;--muted:#77746d;--line:#e2e0da;--accent:#2f4fd8;--hover:#ebe9e3}
+@media(prefers-color-scheme:dark){:root{--bg:#121211;--side:#1b1b19;--paper:#222220;--text:#e9e8e3;--muted:#8d8a83;--line:#33322f;--accent:#9db0ff;--hover:#2b2b28}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+aside{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--line);overflow-y:auto;padding:14px 10px;transition:transform .2s}
+aside h1{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:4px 8px 10px}
+.f{display:flex;gap:6px;width:100%;padding:8px;border-radius:8px;font-weight:600}
+.f:hover,.n:hover{background:var(--hover)}
+.n{display:block;width:100%;padding:7px 10px 7px 30px;border-radius:8px;font-size:14.5px}
+.n.on{background:var(--hover);color:var(--accent);font-weight:600}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;padding:10px 16px}
+.top .sp{flex:1}
+.top button{border:1px solid var(--line);background:var(--paper);padding:7px 14px;border-radius:8px;font-size:14px}
+.top button:hover{border-color:var(--accent)}
+#menu{display:none}
+.scroll{flex:1;overflow-y:auto;padding:0 16px 32px}
+.page{max-width:800px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 8px #0000000f;padding:clamp(20px,5vw,48px)}
+.page h2{margin:0 0 18px;font-size:clamp(21px,4vw,28px);line-height:1.3;padding-bottom:12px;border-bottom:2px solid var(--line)}
+#text{white-space:pre-wrap;overflow-wrap:anywhere;font:15.5px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0}
+#scrim{display:none}
+@media(max-width:760px){
+ aside{position:fixed;inset:0 auto 0 0;z-index:10;width:min(86vw,320px);transform:translateX(-100%);box-shadow:0 0 30px #0006}
+ body.open aside{transform:none}
+ body.open #scrim{display:block;position:fixed;inset:0;background:#0006;z-index:9}
+ #menu{display:inline-block}
+ .scroll{padding:0 8px 24px}
+ #text{font-size:14.5px}
+}
+</style>
+</head>
+<body>
+<aside><h1>Notes</h1><nav id="tree"></nav></aside>
+<div id="scrim"></div>
+<main>
+  <div class="top">
+    <button id="menu" aria-label="Show folders">☰ Notes</button>
+    <span class="sp"></span>
+    <button id="copy">Copy Text</button>
+  </div>
+  <div class="scroll" id="scroll">
+    <article class="page"><h2 id="title"></h2><pre id="text"></pre></article>
+  </div>
+</main>
+<script>
+(function(){
+"use strict";
+var NOTES=[
+["Exp 1: Network Topologies",
+`Course: Computer Network Lab | Code: UBTCE303 | Semester: V
+
+1. PROBLEM STATEMENT
+Design and implement Star, Bus, Ring and Mesh topologies in Cisco Packet Tracer and test communication between connected devices.
+
+2. SOFTWARE REQUIREMENTS
+- Cisco Packet Tracer
+- Windows/Linux
+
+3. THEORY
+Network topology is the arrangement of computers and networking devices and how data moves between them.
+- Star: all devices connect to a central switch/hub. Easy to install and troubleshoot; failure of the centre affects the whole network.
+- Bus: all devices share a single backbone cable. Simple and needs less cable; backbone failure stops the network.
+- Ring: each device connects to two neighbours forming a closed loop. Organised communication; a break can affect the network.
+- Mesh: devices connect to multiple other devices. Multiple paths give high reliability; needs more cables and is expensive.
+Packet Tracer is used to build these and test them with ping.
+
+4. STEPS
+1. Open Cisco Packet Tracer.
+2. Select PCs and switches and place them in the workspace.
+3. Connect devices with suitable cables.
+4. Arrange them as Star, Bus, Ring and Mesh.
+5. Assign IP addresses and subnet masks to the PCs.
+6. Open a PC command prompt.
+7. Use ping to test communication.
+8. Observe the connectivity results.
+
+5. OUTPUT
+Star, Bus, Ring and Mesh topologies were created in Cisco Packet Tracer. Communication was tested with ping.`],
+
+["Exp 2: Wireshark Traffic Analysis",
+`1. PROBLEM STATEMENT
+Capture and analyze network traffic using Wireshark and study protocols, packet details and communication between devices.
+
+2. SOFTWARE REQUIREMENTS
+- Wireshark
+- Windows/Linux
+- Internet or network connection
+
+3. THEORY
+Wireshark is a network protocol analyzer that captures and examines packets travelling through a network.
+- Packet capturing: captures packets on a chosen interface (Wi-Fi/Ethernet); can be saved as PCAP.
+- Protocol analysis: identifies TCP, UDP, HTTP, DNS, ICMP and shows them in readable form.
+- Packet details: source and destination address, protocol type, length, headers and data.
+- Display filters: show only selected packets, e.g. icmp.
+- Statistics: protocols, endpoints and conversations reveal traffic patterns.
+- Follow TCP Stream: shows the data exchanged between two devices; useful for troubleshooting.
+
+4. STEPS
+1. Install and open Wireshark.
+2. Select the active interface (Wi-Fi or Ethernet).
+3. Click Start Capturing Packets.
+4. Generate traffic by browsing a site or using ping.
+5. Stop the capture and observe the packets.
+6. Check source IP, destination IP and protocol details.
+7. Apply filters such as tcp, udp, dns or icmp.
+8. Observe packet statistics and communication details.
+
+5. OUTPUT
+Network traffic was captured and analyzed. Different protocols, packet details and source/destination addresses were observed.`],
+
+["Exp 3: IPv4 Addressing & Subnetting",
+`1. PROBLEM STATEMENT
+Design an IPv4 addressing scheme and implement subnetting in a small network using Cisco Packet Tracer with network address 192.168.100.0/25.
+
+2. SOFTWARE REQUIREMENTS
+- Cisco Packet Tracer
+- Windows/Linux
+
+3. THEORY
+- IPv4 address: 32-bit logical address in four octets, e.g. 192.168.1.10.
+- Subnet mask: separates network portion from host portion, e.g. 255.255.255.0.
+- Network address: identifies the network (IP AND mask).
+- Host address: identifies a device; must be unique in the network.
+- Default gateway: router address used to reach other networks.
+- Subnetting: dividing a large network into smaller logical networks for better address management and less unnecessary traffic.
+For 192.168.100.0/25 the mask is 255.255.255.128, giving 126 usable host addresses.
+
+4. STEPS
+1. Open Cisco Packet Tracer.
+2. Add the router, switch and PCs.
+3. Connect them with suitable cables.
+4. Assign IP addresses and subnet masks.
+5. Configure the default gateway where required.
+6. Open a PC command prompt.
+7. Use ping to test communication between PCs.
+8. Observe the ping replies.
+
+5. OUTPUT
+The 192.168.100.0/25 addressing scheme was implemented and communication was verified with ping.`],
+
+["Exp 4: Static & Dynamic Routing (RIP, OSPF)",
+`1. PROBLEM STATEMENT
+Configure and verify static and dynamic routing (RIP and OSPF) using Cisco Packet Tracer.
+
+2. SOFTWARE REQUIREMENTS
+- Cisco Packet Tracer
+- Windows/Linux
+
+3. THEORY
+Routing is selecting the best path for packets from a source network to a destination network using routing tables.
+- Static routing: administrator enters routes manually; suits small networks; needs manual changes when topology changes.
+- Dynamic routing: routers learn and update routes automatically by exchanging information; suits larger networks.
+- RIP: distance-vector protocol; metric is hop count; picks the route with fewest hops; maximum 15 hops.
+- OSPF: link-state protocol; builds a topology map; uses Shortest Path First; supports IPv4, IPv6 and CIDR.
+- Routing table: stores known networks and the next hop.
+- Route selection: router checks destination IP against the routing table and forwards along the chosen path.
+
+4. STEPS
+1. Open Cisco Packet Tracer.
+2. Add two or more routers, switches and PCs.
+3. Connect devices with suitable cables.
+4. Assign IP addresses and masks to all PCs.
+5. Configure router interface IP addresses.
+6. Static routing: enter the routes manually.
+7. RIP: enable RIP and advertise connected networks.
+8. OSPF: configure the OSPF process and advertise networks in the required area.
+9. Check the routing table.
+10. Use ping to verify communication between networks.
+
+5. OUTPUT
+Static and dynamic routing were configured and communication between networks was verified with ping.`],
+
+["Exp 5: Hamming Code & CRC",
+`1. PROBLEM STATEMENT
+Write a program for error detection and correction of 7-bit and 8-bit ASCII characters using Hamming Code and Cyclic Redundancy Check (CRC).
+
+2. SOFTWARE REQUIREMENTS
+- Python 3.x
+- VS Code / IDLE / PyCharm
+- Windows/Linux
+
+3. THEORY
+Bits can change during transmission because of noise. Error detection and correction improve reliability.
+
+A. Hamming Code (single-bit error correction)
+- Data bits: original bits to send; ASCII can be 7-bit or 8-bit.
+- Parity bits: extra check bits placed at power-of-2 positions (1, 2, 4, 8).
+- Parity calculation: even or odd parity.
+- Error detection: receiver repeats the parity checks; the syndrome gives the position of the wrong bit.
+- Error correction: invert the wrong bit to recover the data.
+
+B. CRC (error detection)
+- Generator polynomial: predefined binary divisor.
+- Calculation: append zeros to the data, then do modulo-2 (XOR) division.
+- Remainder: appended to the data to form the transmitted frame.
+- Checking: receiver divides the frame by the same generator.
+- Result: remainder zero = no error; non-zero = error detected.
+
+4. STEPS
+1. Open VS Code or any Python environment.
+2. Write the program for Hamming Code and CRC.
+3. Save it as exp1_ubtce303.py and run it.
+4. Enter an ASCII character and choose 7-bit or 8-bit mode.
+5. Observe the binary representation.
+6. Generate the Hamming code, introduce a single-bit error, and observe the error position and corrected data.
+7. Generate the CRC frame, introduce an error, and observe whether CRC detects it.
+
+5. OUTPUT
+Hamming Code detected and corrected a single-bit error. CRC detected errors in the received frame.`],
+
+["Exp 6: TCP Client-Server",
+`1. PROBLEM STATEMENT
+Implement a TCP client-server program using Python sockets and demonstrate connection establishment and reliable data transfer.
+
+2. SOFTWARE REQUIREMENTS
+- Python 3.x
+- VS Code / IDLE / PyCharm
+- Windows/Linux
+- LAN or Wi-Fi connection
+
+3. THEORY
+TCP (Transmission Control Protocol) is a connection-oriented transport layer protocol giving reliable communication.
+- Client: initiates communication by sending a connection request to the server IP and port.
+- Server: waits for requests, accepts the connection and communicates with the client.
+- Socket: endpoint for sending/receiving data, identified by IP address and port.
+- Connection establishment: three-way handshake (SYN, SYN-ACK, ACK).
+- Reliable transfer: acknowledgements, sequence numbers and retransmission.
+- Ordered delivery: data reaches the application in order; missing data is retransmitted.
+- Termination: the connection is closed properly after communication.
+
+4. STEPS
+1. Install Python 3.x.
+2. Create a server file and a client file.
+3. Write the TCP socket code in both and save.
+4. Run the server first.
+5. Run the client in another terminal.
+6. Establish the connection.
+7. Send a message from the client and observe the server response.
+8. Close the connection.
+
+5. OUTPUT
+The TCP client and server connected successfully and messages were transferred reliably.`],
+
+["Exp 7: Go-Back-N & Selective Repeat",
+`1. PROBLEM STATEMENT
+Write a program to simulate Go-Back-N and Selective Repeat modes of the Sliding Window Protocol in peer-to-peer communication.
+
+2. SOFTWARE REQUIREMENTS
+- Python 3.x
+- VS Code / IDLE / PyCharm
+- Windows/Linux
+
+3. THEORY
+The Sliding Window Protocol is a flow-control and error-control technique that lets the sender transmit multiple frames before acknowledgements arrive, so it is more efficient than Stop-and-Wait.
+
+A. Go-Back-N (GBN)
+- Sender window: sends up to the window size without waiting for each ACK.
+- Receiver window: accepts only the next expected frame; out-of-order frames are discarded.
+- Cumulative ACK: confirms all frames up to a point.
+- Retransmission: a lost/damaged frame and all later unacknowledged frames are resent.
+- Simple to implement but retransmissions increase traffic.
+
+B. Selective Repeat (SR)
+- Sender window: sends multiple frames without waiting.
+- Receiver window: accepts and buffers correct out-of-order frames.
+- Selective ACK: each good frame is acknowledged individually.
+- Retransmission: only lost/damaged frames are resent.
+- Fewer retransmissions but needs more receiver buffering.
+
+4. STEPS
+1. Open a Python environment and create the file.
+2. Write the simulation code for GBN and SR; save as exp2_sliding_window.py.
+3. Run it and enter the total number of frames and the window size.
+4. Select Go-Back-N or Selective Repeat.
+5. Observe frame transmission, acknowledgements and retransmission of lost frames.
+6. Compare the behaviour of both protocols.
+
+5. OUTPUT
+Both protocols were simulated; transmission, acknowledgement and retransmission were observed and compared.`],
+
+["Exp 8: Flask Web Server & Client",
+`1. PROBLEM STATEMENT
+Implement a web server and client using Flask and analyze HTTP GET and POST requests and responses.
+
+2. SOFTWARE REQUIREMENTS
+- Python 3.x
+- Flask framework
+- VS Code / IDLE / PyCharm
+- Windows/Linux
+
+3. THEORY
+A web server receives requests from clients and sends responses; HTTP is the protocol used between them.
+- Web server: receives HTTP requests, processes them and returns responses.
+- Web client: sends requests and processes the response.
+- Flask: lightweight Python web framework for building web servers.
+- GET: retrieves information; data can go in URL query parameters.
+- POST: sends data to the server, e.g. form or JSON data.
+- HTTP request: method, URL, headers and optional data.
+- HTTP response: status code, headers and body.
+- Status codes: 200 = success, 404 = resource not found.
+
+4. STEPS
+1. Install Python 3.x and run: pip install flask
+2. Create server.py with a Flask server handling GET and POST.
+3. Create client.py that sends GET and POST requests.
+4. Run: python server.py
+5. In another terminal run: python client.py
+6. Observe requests at the server and responses at the client.
+7. Check status codes and response data.
+
+5. OUTPUT
+The Flask server and client worked; GET and POST requests were sent and responses and status codes were observed.`],
+
+["Exp 9: FTP Server, Client & Wireshark",
+`1. PROBLEM STATEMENT
+Set up an FTP server and client, transfer files between them, and analyze FTP communication using Wireshark.
+
+2. SOFTWARE REQUIREMENTS
+- FileZilla Server and Client / vsftpd
+- Wireshark
+- Windows/Linux
+- Two computers, or one computer with virtual machines
+
+3. THEORY
+FTP (File Transfer Protocol) is an application layer protocol for transferring files between client and server over TCP.
+- FTP server: stores files and lets clients upload and download.
+- FTP client: connects using the server IP and login details to upload/download.
+- Control connection: TCP port 21; carries commands and responses.
+- Data connection: separate connection that carries the actual file data.
+- Active mode: the server initiates the data connection to the client.
+- Passive mode: the client initiates both connections; useful behind a firewall or NAT.
+- File transfer: upload (client to server) and download (server to client).
+- Protocol analysis: Wireshark shows FTP packets, commands and responses.
+
+4. STEPS
+1. Install FileZilla Server and FileZilla Client.
+2. Configure the server settings.
+3. Create a user account and assign a shared folder.
+4. Start the FTP server.
+5. In FileZilla Client enter the server IP, username, password and port, then connect.
+6. Upload a file to the server and download a file from it.
+7. Start a Wireshark capture and apply the display filter: ftp
+8. Observe FTP commands and server responses.
+
+5. OUTPUT
+The FTP server and client were configured, files were uploaded and downloaded, and FTP commands and responses were observed in Wireshark.
+
+NOTE: Experiments 1, 3, 4 use Cisco Packet Tracer; 5, 6, 7, 8 need Python; 2 and 9 need Wireshark.`]
+];
+var FOLDERS=[{name:"Computer Network Lab",notes:NOTES}];
+var cur=0,open=true;
+var $=function(i){return document.getElementById(i)};
+
+function tree(){
+  var t=$("tree");t.innerHTML="";
+  FOLDERS.forEach(function(f){
+    var b=document.createElement("button");
+    b.className="f";b.setAttribute("aria-expanded",open);
+    b.textContent=(open?"▾":"▸")+" 📁 "+f.name;
+    b.onclick=function(){open=!open;tree()};
+    t.appendChild(b);
+    if(open)f.notes.forEach(function(n,i){
+      var x=document.createElement("button");
+      x.className="n"+(i===cur?" on":"");x.textContent=n[0];
+      x.onclick=function(){show(i);document.body.classList.remove("open")};
+      t.appendChild(x);
+    });
+  });
+}
+function show(i){
+  cur=i;
+  $("title").textContent=NOTES[i][0];
+  $("text").textContent=NOTES[i][1];
+  $("scroll").scrollTop=0;
+  tree();
+}
+$("copy").onclick=function(){
+  var txt=NOTES[cur][1],b=this;
+  function ok(){b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy Text"},1500)}
+  function fb(){
+    var a=document.createElement("textarea");a.value=txt;a.style.cssText="position:fixed;opacity:0";
+    document.body.appendChild(a);a.select();
+    try{document.execCommand("copy");ok()}catch(e){}
+    document.body.removeChild(a);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,fb);else fb();
+};
+$("menu").onclick=function(){document.body.classList.add("open")};
+$("scrim").onclick=function(){document.body.classList.remove("open")};
+show(0);
+})();
+</script>
+</body>
+</html>
