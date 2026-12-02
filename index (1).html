@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Computer Network Lab – All Practical Write-ups</title>
+  <style>
+    body {
+      margin: 32px auto;
+      padding: 0 20px;
+      max-width: 900px;
+      color: #111;
+      background: #fff;
+      font: 16px/1.6 Arial, sans-serif;
+    }
+    main {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <main>Computer Network Lab – All Practical Write-ups
+
+Course: Computer Network Lab
+Course Code: UBTCE303
+Semester: V
+
+Each practical is arranged under the five headings you requested: Problem Statement, Software Requirements, Theory, Steps and Output. The Theory sections are slightly more detailed but use simple language suitable for a practical journal.
+Experiment 1: Study and Implementation of Network Topologies
+1. Problem Statement
+
+To design and implement different network topologies such as Star, Bus, Ring and Mesh using Cisco Packet Tracer and test communication between connected devices.
+2. Software Requirements
+• Cisco Packet Tracer
+• Operating System: Windows/Linux
+3. Theory
+
+Network topology refers to the arrangement of computers and other networking devices in a network. It defines how devices are connected and how data is transferred between them. Different topologies are used depending on network size, cost, reliability and performance.
+
+1. Star Topology:
+• In Star Topology, all devices are connected to a central device such as a switch or hub.
+• All communication takes place through the central device.
+• It is easy to install and troubleshoot.
+• Failure of the central device affects the entire network.
+
+2. Bus Topology:
+• In Bus Topology, all devices are connected to a single main cable called the backbone.
+• Data travels through this cable and reaches the connected devices.
+• It is simple and requires less cable.
+• Failure of the backbone can stop the entire network.
+
+3. Ring Topology:
+• In Ring Topology, each device is connected to two neighbouring devices, forming a closed loop.
+• Data travels from one device to another around the ring.
+• It provides an organized method of communication.
+• A break in the ring can affect network communication.
+
+4. Mesh Topology:
+• In Mesh Topology, devices are connected to multiple other devices.
+• It provides multiple paths for data transmission.
+• It offers high reliability because communication can use alternative paths.
+• It requires more cables and is expensive to implement.
+
+Cisco Packet Tracer is used to create these topologies, connect devices and test communication using the ping command.
+4. Steps
+
+1. Open Cisco Packet Tracer.
+2. Select the required devices such as PCs and switches.
+3. Place the devices in the workspace.
+4. Connect the devices using suitable cables.
+5. Arrange the devices according to Star, Bus, Ring and Mesh topologies.
+6. Assign IP addresses and subnet masks to the PCs wherever required.
+7. Open the command prompt of a PC.
+8. Use the ping command to test communication between devices.
+9. Observe the connectivity results.
+5. Output
+
+Different network topologies (Star, Bus, Ring and Mesh) were successfully created in Cisco Packet Tracer. Communication between the connected devices was tested using the ping command.&amp;#x20;
+
+CN All Lab Manual.pdf
+Experiment 2: Network Traffic Analysis Using Wireshark
+1. Problem Statement
+
+To capture and analyze network traffic using Wireshark and study different network protocols, packet details and communication between devices.
+2. Software Requirements
+• Wireshark
+• Windows/Linux Operating System
+• Internet or network connection
+3. Theory
+
+Wireshark is a network protocol analyzer used to capture and examine packets travelling through a network. It helps users understand the communication taking place between devices.
+
+1. Packet Capturing:
+• Wireshark captures packets travelling through a selected network interface such as Wi-Fi or Ethernet.
+• The captured packets can be saved in a PCAP file for future analysis.
+
+2. Protocol Analysis:
+• It identifies different protocols such as TCP, UDP, HTTP, DNS and ICMP.
+• It displays the protocol information in a human-readable format.
+
+3. Packet Details:
+• Each packet contains information such as source address, destination address, protocol type and packet length.
+• Users can examine packet headers and data.
+
+4. Display Filters:
+• Filters are used to display only selected packets.
+• For example, the icmp filter displays only ICMP packets.
+
+5. Statistical Analysis:
+• Wireshark provides information about protocols, endpoints and communication between devices.
+• It helps identify network traffic patterns.
+
+6. TCP Stream Analysis:
+• The Follow TCP Stream feature displays the communication exchanged between two devices.
+• It is useful for understanding client-server communication and troubleshooting network problems.
+
+Wireshark is useful for network troubleshooting, protocol analysis and understanding network communication.
+4. Steps
+
+1. Install and open Wireshark.
+2. Select the active network interface such as Wi-Fi or Ethernet.
+3. Click on Start Capturing Packets.
+4. Generate network traffic by browsing a website or using the ping command.
+5. Stop the packet capture.
+6. Observe the captured packets.
+7. Check source IP, destination IP and protocol details.
+8. Apply display filters such as tcp, udp, dns or icmp.
+9. Observe packet statistics and communication details.
+5. Output
+
+Network traffic was successfully captured and analyzed using Wireshark. Different protocols, packet details, source and destination addresses were observed.
+Experiment 3: IPv4 Addressing and Subnetting Using Cisco Packet Tracer
+1. Problem Statement
+
+To design an IPv4 addressing scheme and implement subnetting in a small network using Cisco Packet Tracer with the network address 192.168.100.0/25.
+2. Software Requirements
+• Cisco Packet Tracer
+• Windows/Linux Operating System
+3. Theory
+
+An IP address is a logical address assigned to a device connected to a network. It is used to identify devices and enable communication between them.
+
+IPv4 is a 32-bit addressing system represented in four decimal numbers separated by dots, such as 192.168.1.10.
+
+1. IPv4 Address:
+• It is a logical address assigned to a device in an IP network.
+• It consists of 32 bits divided into four octets.
+
+2. Subnet Mask:
+• A subnet mask identifies the network portion and host portion of an IP address.
+• For example, 255.255.255.0 is a commonly used subnet mask.
+
+3. Network Address:
+• It identifies a particular network.
+• It is obtained by applying the subnet mask to the IP address.
+
+4. Host Address:
+• It identifies an individual device within a network.
+• Each device in the same network should have a unique host address.
+
+5. Default Gateway:
+
+\- It is the IP address of the router through which a device communicates with devices outside its local network.
+
+6. Subnetting:
+• Subnetting is the process of dividing a large network into smaller logical networks.
+• It helps in better IP address management and reduces unnecessary network traffic.
+
+For the given network 192.168.100.0/25, the subnet mask is 255.255.255.128. It provides 126 usable host addresses.
+4. Steps
+
+1. Open Cisco Packet Tracer.
+2. Add the required router, switch and PCs.
+3. Connect the router, switch and PCs using suitable cables.
+4. Assign IP addresses and subnet masks to the devices.
+5. Configure the default gateway wherever required.
+6. Open the command prompt of a PC.
+7. Use the ping command to test communication between PCs.
+8. Observe the ping replies.
+5. Output
+
+The IPv4 addressing scheme using 192.168.100.0/25 was successfully implemented in Cisco Packet Tracer. Communication between the devices was verified using the ping command.&amp;#x20;
+
+CN All Lab Manual.pdf
+
+CN All Lab Manual.pdf
+Experiment 4: Configuration of Static and Dynamic Routing (RIP and OSPF)
+1. Problem Statement
+
+To configure and verify static and dynamic routing protocols such as RIP and OSPF using Cisco Packet Tracer.
+2. Software Requirements
+• Cisco Packet Tracer
+• Windows/Linux Operating System
+3. Theory
+
+Routing is the process of selecting the best path for sending data packets from a source network to a destination network. Routers use routing tables to forward packets towards their destinations.
+
+1. Static Routing:
+• Static routing is a method in which the network administrator manually enters routes into the router&#x27;s routing table.
+• It is suitable for small networks.
+• It requires manual changes whenever the network topology changes.
+
+2. Dynamic Routing:
+• Dynamic routing allows routers to automatically learn and update routes.
+• Routers exchange routing information with other routers.
+• It is useful for larger networks where network conditions may change.
+
+3. RIP (Routing Information Protocol):
+• RIP is a distance-vector routing protocol.
+• It uses hop count as its routing metric.
+• It selects the route with the lowest number of hops.
+• It supports a maximum of 15 hops.
+
+4. OSPF (Open Shortest Path First):
+• OSPF is a link-state routing protocol.
+• It creates a topology map of the network.
+• It uses the Shortest Path First algorithm to select an optimal route.
+• It supports IPv4, IPv6 and CIDR addressing.
+
+5. Routing Table:
+• A routing table stores information about available networks.
+• It helps routers decide the next hop for forwarding packets.
+
+6. Route Selection:
+• Routers examine the destination IP address and routing table.
+• They forward packets through the selected path to reach the destination.
+
+Cisco Packet Tracer is used to configure routers and test communication between different networks using static routes, RIP and OSPF.&amp;#x20;
+
+CN All Lab Manual.pdf
+
+CN All Lab Manual.pdf
+4. Steps
+
+1. Open Cisco Packet Tracer.
+2. Add two or more routers, switches and PCs.
+3. Connect the devices using suitable cables.
+4. Assign IP addresses and subnet masks to all PCs.
+5. Configure the router interfaces with suitable IP addresses.
+6. For static routing, enter the required routes manually.
+7. For RIP, enable RIP routing and advertise the connected networks.
+8. For OSPF, configure the OSPF process and advertise the networks in the required area.
+9. Check the routing table.
+10. Use the ping command to verify communication between different networks.
+5. Output
+
+Static and dynamic routing were successfully configured using Cisco Packet Tracer. Communication between different networks was verified using the ping command.
+Experiment 5: Error Detection and Correction Using Hamming Code and CRC
+1. Problem Statement
+
+To write a program for error detection and correction of 7-bit and 8-bit ASCII characters using Hamming Code and Cyclic Redundancy Check (CRC).
+2. Software Requirements
+• Python 3.x
+• VS Code / IDLE / PyCharm
+• Windows/Linux Operating System
+3. Theory
+
+During data transmission, bits may get changed due to noise or other transmission problems. Error detection and correction techniques are used to identify and handle such errors and improve communication reliability.
+
+A. Hamming Code (Error Correction)
+
+Hamming Code is an error-control technique used to detect and correct single-bit errors in transmitted data.
+
+1. Data Bits:
+• Data bits are the original bits that need to be transmitted from the sender to the receiver.
+• ASCII characters can be represented using 7-bit or 8-bit binary codes.
+
+2. Parity Bits:
+• Extra bits are added to the original data for checking errors.
+• They are placed at positions that are powers of 2, such as 1, 2, 4 and 8.
+
+3. Parity Calculation:
+• Parity bits are calculated using an even or odd parity method.
+• They help check whether the received data contains an error.
+
+4. Error Detection:
+• At the receiver side, parity checks are performed again.
+• The resulting syndrome identifies the position of an incorrect bit.
+
+5. Error Correction:
+• If a single-bit error is found, the incorrect bit is inverted.
+• The original data can then be recovered.
+
+B. Cyclic Redundancy Check (CRC)
+
+CRC is an error-detection technique based on binary polynomial division.
+
+1. Generator Polynomial:
+• The sender uses a predefined binary generator to calculate the CRC value.
+• It is used during the division process.
+
+2. CRC Calculation:
+• Extra zeros are added to the original data.
+• Modulo-2 division is performed using XOR operations.
+
+3. Remainder:
+• The remainder obtained after division is attached to the original data.
+• This forms the transmitted frame.
+
+4. Error Checking:
+• The receiver divides the received frame by the same generator polynomial.
+• The remainder is checked to identify transmission errors.
+
+5. Result:
+• If the remainder is zero, no error is detected.
+• If the remainder is non-zero, a transmission error is detected.
+
+Hamming Code is mainly used for single-bit error correction, whereas CRC is used for detecting transmission errors.&amp;#x20;
+
+CN All Lab Manual.pdf
+
+CN All Lab Manual.pdf
+4. Steps
+
+1. Open VS Code or any Python programming environment.
+2. Write the program for Hamming Code and CRC.
+3. Save the file as exp1_ubtce303.py.
+4. Run the program using Python.
+5. Enter an ASCII character.
+6. Select either 7-bit or 8-bit ASCII mode.
+7. Observe the binary representation of the character.
+8. Generate the Hamming Code and introduce a single-bit error.
+9. Observe the error position and corrected data.
+10. Generate the CRC frame and introduce an error.
+11. Observe whether CRC detects the error.
+5. Output
+
+The Hamming Code successfully detected and corrected a single-bit error. CRC successfully detected errors in the received data frame.
+Experiment 6: TCP Client-Server Program for Connection Establishment and Data Transfer
+1. Problem Statement
+
+To implement a TCP client-server program using Python socket programming and demonstrate connection establishment and reliable data transfer between two devices.
+2. Software Requirements
+• Python 3.x
+• VS Code / IDLE / PyCharm
+• Windows/Linux Operating System
+• LAN or Wi-Fi connection
+3. Theory
+
+TCP stands for Transmission Control Protocol. It is a connection-oriented transport layer protocol that provides reliable communication between two devices over a network.
+
+1. Client:
+• The client is the program that initiates communication with the server.
+• It sends a connection request to the server&#x27;s IP address and port number.
+
+2. Server:
+• The server waits for connection requests from clients.
+• It accepts the connection and communicates with the client.
+
+3. Socket:
+• A socket is an endpoint used for sending and receiving data between two devices.
+• It is identified using an IP address and a port number.
+
+4. Connection Establishment:
+• TCP establishes a connection using a three-way handshake.
+• The three steps are SYN, SYN-ACK and ACK.
+
+5. Reliable Data Transfer:
+• TCP ensures that data is delivered correctly.
+• It uses acknowledgements, sequence numbers and retransmission when required.
+
+6. Ordered Delivery:
+• TCP delivers data to the receiving application in the correct order.
+• Missing data can be retransmitted.
+
+7. Connection Termination:
+
+\- After communication is completed, the TCP connection is properly closed.
+
+Python socket programming is used to create a server and client program and demonstrate connection establishment and data transfer.&amp;#x20;
+
+CN All Lab Manual.pdf
+4. Steps
+
+1. Install Python 3.x on the computer.
+2. Open VS Code or any Python editor.
+3. Create a Python file for the server program.
+4. Create another Python file for the client program.
+5. Write the TCP socket code in both files.
+6. Save both files.
+7. Run the server program first.
+8. Run the client program in another terminal.
+9. Establish the connection between the client and server.
+10. Send a message from the client and observe the server response.
+11. Close the connection after completing communication.
+5. Output
+
+The TCP client and server were successfully connected using Python socket programming. Messages were transferred reliably between the client and server.
+Experiment 7: Simulation of Go-Back-N and Selective Repeat Sliding Window Protocols
+1. Problem Statement
+
+To write a program to simulate Go-Back-N and Selective Repeat modes of the Sliding Window Protocol in peer-to-peer communication.
+2. Software Requirements
+• Python 3.x
+• VS Code / IDLE / PyCharm
+• Windows/Linux Operating System
+3. Theory
+
+The Sliding Window Protocol is a flow-control and error-control technique used for reliable data transmission. It allows the sender to transmit multiple frames before receiving acknowledgements. It improves network efficiency compared to the Stop-and-Wait protocol.
+
+A. Go-Back-N (GBN) Protocol
+
+1. Sender Window:
+
+\- The sender can transmit multiple frames up to the specified window size without waiting for individual acknowledgements.
+
+2. Receiver Window:
+• The receiver accepts only the next expected frame.
+• Out-of-order frames are discarded.
+
+3. Cumulative Acknowledgement:
+
+\- The receiver sends an acknowledgement that confirms all frames received correctly up to a particular point.
+
+4. Retransmission:
+
+\- If a frame is lost or damaged, the sender retransmits that frame and all subsequent unacknowledged frames in the window.
+
+5. Working:
+• It is simple to implement.
+• Retransmitting multiple frames can increase network traffic.
+
+B. Selective Repeat (SR) Protocol
+
+1. Sender Window:
+
+\- The sender can transmit multiple frames without waiting for each acknowledgement.
+
+2. Receiver Window:
+
+\- The receiver can accept and temporarily store correctly received out-of-order frames.
+
+3. Selective Acknowledgement:
+
+\- The receiver acknowledges individual frames received successfully.
+
+4. Retransmission:
+
+\- Only the lost or damaged frames are retransmitted instead of sending the entire window again.
+
+5. Working:
+• It reduces unnecessary retransmissions.
+• It improves efficiency but requires additional receiver buffering.
+
+Both protocols are used to understand reliable frame transmission, acknowledgement mechanisms, frame loss and retransmission.&amp;#x20;
+
+CN All Lab Manual.pdf
+4. Steps
+
+1. Open VS Code or any Python programming environment.
+2. Create a Python file for the Sliding Window Protocol.
+3. Write the simulation code for Go-Back-N and Selective Repeat.
+4. Save the file as exp2_sliding_window.py.
+5. Run the program using Python.
+6. Enter the total number of frames.
+7. Enter the sender window size.
+8. Select Go-Back-N or Selective Repeat.
+9. Observe the transmission of frames and acknowledgements.
+10. Observe how lost frames are retransmitted in both protocols.
+11. Compare the retransmission behaviour of both protocols.
+5. Output
+
+Go-Back-N and Selective Repeat protocols were successfully simulated. The frame transmission, acknowledgement and retransmission processes were observed and compared.
+Experiment 8: Implementation of Web Server and Client Using Flask
+1. Problem Statement
+
+To implement a web server and client using Flask and analyze HTTP GET and POST requests and responses.
+2. Software Requirements
+• Python 3.x
+• Flask framework
+• VS Code / IDLE / PyCharm
+• Windows/Linux Operating System
+3. Theory
+
+A web server is a software system that receives requests from clients and sends responses over a network. A web client sends requests to the server to access information or services. HTTP (Hypertext Transfer Protocol) is used for communication between the client and server.
+
+1. Web Server:
+• A web server receives HTTP requests from clients.
+• It processes the requests and returns appropriate responses.
+
+2. Web Client:
+• A web client sends requests to the server.
+• It receives and processes the response sent by the server.
+
+3. Flask:
+• Flask is a lightweight Python web framework.
+• It is used to develop web applications and create web servers.
+
+4. HTTP GET Method:
+• The GET method is used to request or retrieve information from the server.
+• Data can be passed through URL query parameters.
+
+5. HTTP POST Method:
+• The POST method is used to send data from the client to the server.
+• It is commonly used for sending form data or JSON data.
+
+6. HTTP Request:
+• It contains information such as the request method, URL, headers and optional data.
+• The client sends the request to the server.
+
+7. HTTP Response:
+• The server sends a response containing a status code, headers and response body.
+• The client receives and processes the response.
+
+8. Status Code:
+• It indicates the result of an HTTP request.
+• For example, 200 indicates success and 404 indicates that the requested resource was not found.
+
+In this practical, Flask is used to create a web server, while a Python client sends GET and POST requests and examines the responses.
+4. Steps
+
+1. Install Python 3.x on the computer.
+2. Install Flask using the command pip install flask.
+3. Open VS Code or any Python editor.
+4. Create a Python file named server.py.
+5. Write the Flask server program to handle GET and POST requests.
+6. Create another Python file named client.py.
+7. Write the client program to send HTTP GET and POST requests.
+8. Run the server using python server.py.
+9. Open another terminal and run python client.py.
+10. Observe the requests received by the server and responses received by the client.
+11. Check the HTTP status codes and response data.
+5. Output
+
+The Flask web server and client were successfully implemented. HTTP GET and POST requests were sent and their responses and status codes were observed.
+Experiment 9: FTP Server and Client Configuration and File Transfer
+1. Problem Statement
+
+To set up an FTP server and client, transfer files between them and analyze FTP protocol communication using Wireshark.
+2. Software Requirements
+• FileZilla Server and Client / vsftpd
+• Wireshark
+• Windows/Linux Operating System
+• Two computers or one computer with virtual machines
+3. Theory
+
+FTP stands for File Transfer Protocol. It is an application layer protocol used to transfer files between a client and a server over a TCP-based network.
+
+1. FTP Server:
+• The FTP server stores files and provides access to clients for uploading and downloading files.
+• It manages file transfer requests from connected clients.
+
+2. FTP Client:
+• The FTP client connects to the server using its IP address and login details.
+• It performs file transfer operations such as uploading and downloading.
+
+3. Control Connection:
+• FTP uses TCP port 21 for sending commands and receiving responses between the client and server.
+• It manages the communication and instructions.
+
+4. Data Connection:
+• FTP uses a separate data connection for transferring files between the client and server.
+• Actual file data is transferred through this connection.
+
+5. Active Mode:
+• In Active Mode, the server initiates the data connection towards the client.
+• The client provides the required connection details.
+
+6. Passive Mode:
+• In Passive Mode, the client initiates both the control and data connections.
+• It is commonly used when the client is behind a firewall or NAT.
+
+7. File Transfer:
+• FTP supports uploading files from the client to the server.
+• It also supports downloading files from the server to the client.
+
+8. Protocol Analysis:
+• Wireshark can capture and analyze FTP packets, commands and server responses.
+• It helps understand the communication between the FTP client and server.
+
+FileZilla Server and Client can be used to configure FTP communication and transfer files. Wireshark helps observe the communication between the client and server.
+4. Steps
+
+1. Install FileZilla Server and FileZilla Client.
+2. Open FileZilla Server and configure the server settings.
+3. Create a user account and assign a shared folder.
+4. Start the FTP server.
+5. Open FileZilla Client.
+6. Enter the server IP address, username, password and port number.
+7. Connect the client to the FTP server.
+8. Upload a file from the client to the server.
+9. Download a file from the server to the client.
+10. Open Wireshark and start capturing network packets.
+11. Apply the display filter ftp.
+12. Observe FTP commands and server responses.
+5. Output
+
+The FTP server and client were successfully configured. Files were uploaded and downloaded between the client and server. FTP commands and responses were observed using Wireshark.
+
+Note: For Experiments 1, 3 and 4, Cisco Packet Tracer is the main software. For Experiments 5, 6, 7 and 8, Python is required. For Experiments 2 and 9, Wireshark is required for packet analysis. Cisco Packet Tracer can demonstrate some related network concepts, but it does not replace the full Wireshark or Python practicals.</main>
+</body>
+</html>
